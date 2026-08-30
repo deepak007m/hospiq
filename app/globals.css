@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* =====================================================
+   HOSPIQ — Luxury Indian Heritage Hospitality Theme
+   ===================================================== */
+
+:root {
+  /* Brand Colors */
+  --burgundy-50: #fdf2f2;
+  --burgundy-100: #fce7e7;
+  --burgundy-200: #fbcece;
+  --burgundy-300: #f7a7a7;
+  --burgundy-400: #f07070;
+  --burgundy-500: #8B2635;
+  --burgundy-600: #7a1f2d;
+  --burgundy-700: #5C1A1A;
+  --burgundy-800: #4a1515;
+  --burgundy-900: #3a1111;
+
+  --champagne: #C9A84C;
+  --champagne-light: #E8D5A3;
+  --champagne-dark: #9E7D35;
+  --ivory: #FDF8F0;
+  --ivory-dark: #F5EDD8;
+  --charcoal: #2C2C2C;
+  --charcoal-light: #4A4A4A;
+
+  /* Semantic */
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --primary: var(--burgundy-600);
+  --primary-foreground: #ffffff;
+  --accent: var(--champagne);
+  --muted: #f5f0e8;
+  --border: #e8dcc8;
+  --card: #ffffff;
+  --shadow: rgba(92, 26, 26, 0.08);
+
+  /* Fonts */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --color-primary: var(--primary);
+
+  --color-brand-burgundy: var(--burgundy-500);
+  --color-brand-champagne: var(--champagne);
+  --color-brand-ivory: var(--ivory);
+  --color-brand-charcoal: var(--charcoal);
+}
+
+/* === Base Reset === */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === Typography === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burgundy-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burgundy-500);
+}
+
+/* === Button Variants === */
+.btn-primary {
+  background: linear-gradient(135deg, #8B2635 0%, #5C1A1A 100%);
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(92, 26, 26, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #7a1f2d 0%, #4a1515 100%);
+  box-shadow: 0 4px 16px rgba(92, 26, 26, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #C9A84C 0%, #9E7D35 100%);
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.35);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.5);
+  transform: translateY(-1px);
+}
+
+/* === Cards === */
+.card-luxury {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-luxury:hover {
+  box-shadow: 0 8px 32px var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* === Indian Pattern Background === */
+.pattern-bg {
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* === Gradient Text === */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C9A84C, #9E7D35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-burgundy {
+  background: linear-gradient(135deg, #8B2635, #5C1A1A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === SLA States === */
+.sla-on-track {
+  color: #16a34a;
+}
+
+.sla-at-risk {
+  color: #d97706;
+}
+
+.sla-breached {
+  color: #dc2626;
+}
+
+/* === Animation Utilities === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* === Skeleton Loader === */
+.skeleton {
+  background: linear-gradient(90deg, #f0e8d8 25%, #e8dcc8 50%, #f0e8d8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
+
+/* === Notification Badge === */
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--burgundy-500);
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: 2px solid white;
+}
+
+/* === Priority Colors === */
+.priority-critical {
+  border-left: 4px solid #dc2626;
+}
+
+.priority-high {
+  border-left: 4px solid #ea580c;
+}
+
+.priority-medium {
+  border-left: 4px solid #d97706;
+}
+
+.priority-low {
+  border-left: 4px solid #16a34a;
+}
+
+/* === Status Indicator Dot === */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* === Focus Ring === */
+*:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 2px;
+}
+
+/* === Selection === */
+::selection {
+  background: var(--champagne-light);
+  color: var(--charcoal);
+}
